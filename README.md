@@ -108,6 +108,3 @@ The same data turned into a finished card. Two scripts do the work.
 
 **Data licence:** the adoption data is published by the Ministry of Agriculture under Taiwan's [Open Government Data License](https://data.gov.tw/license). Details can be out of date; always confirm with the shelter.
 
----
-
-By Yottacontrol Co. — https://www.yottacontrol.com.tw · [YouTube](https://www.youtube.com/@Yottacontrol巨控自動化)

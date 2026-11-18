@@ -108,6 +108,3 @@ API 是由 FUXA 伺服器去呼叫的，所以跑 FUXA 的那台電腦要能上�
 
 **資料授權**：認養資料由農業部依[政府資料開放授權條款](https://data.gov.tw/license)釋出。內容可能不是最新的，實際狀況請以收容所公告為準。
 
----
-
-巨控自動化 Yottacontrol Co. — https://www.yottacontrol.com.tw · [YouTube](https://www.youtube.com/@Yottacontrol巨控自動化)
