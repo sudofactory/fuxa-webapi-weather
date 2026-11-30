@@ -2,15 +2,16 @@
 
 [English](README.md) | **繁體中文**
 
-三個可以直接匯入 [FUXA](https://github.com/frangoteam/FUXA) 的專案，示範怎麼把公開 Web API 的即時資料接到監控畫面上。不用硬體、不用 API 金鑰、不用註冊帳號。
+可以直接匯入 [FUXA](https://github.com/frangoteam/FUXA) 的專案，示範怎麼把公開 Web API 的即時資料接到監控畫面上。不用硬體、不用 API 金鑰、不用註冊帳號。
 
-三個範例一個接一個往上加，建議從第一個開始看。
+前三個一個接一個往上加，建議從第一個開始看。第四個是做完的樣子：19 個畫面、38 個 API。
 
 | # | 檔案 | 做出來的東西 | 腳本 |
 |---|------|--------------|------|
 | 1 | [`fuxa-webapi-weather.project.json`](fuxa-webapi-weather.project.json) | 你所在城市的即時氣溫、濕度、風速 | 不用 |
 | 2 | [`fuxa-webapi-weather-alarm.project.json`](fuxa-webapi-weather-alarm.project.json) | 範例 1 再加上資料記錄、24 小時趨勢圖和警報 | 不用 |
 | 3 | [`fuxa-webapi-adopt-pet.project.json`](fuxa-webapi-adopt-pet.project.json) | 附照片的「今日認養毛孩」卡片，資料來自清單型 API | 一頁不用、一頁有用 |
+| 4 | [`fuxa-opendata-dashboards.project.json`](fuxa-opendata-dashboards.project.json) | 全部：19 個畫面接 38 個開放資料 API | 19 頁中有 11 頁用 |
 
 在 FUXA 1.3.5 實測過。
 
@@ -108,3 +109,38 @@ API 是由 FUXA 伺服器去呼叫的，所以跑 FUXA 的那台電腦要能上�
 
 **資料授權**：認養資料由農業部依[政府資料開放授權條款](https://data.gov.tw/license)釋出。內容可能不是最新的，實際狀況請以收容所公告為準。
 
+---
+
+## 4. 全部 — `fuxa-opendata-dashboards.project.json`
+
+19 個畫面、38 個公開的開放資料 API，跑在同一台 FUXA 伺服器上。這是影片[《Flights, Quakes, Power Grid: 38 Free APIs, One FUXA Server》](https://youtu.be/tTDs-Mz1IwI)裡用的專案。它很大，匯入後請給它兩分鐘再評斷——每一條連線都得先輪詢過一次才有數字。
+
+預設開在天氣看板。如果你想看的是綁定怎麼寫、而不是看板本身，那頁**WebAPI 極簡綁定**和範例 3 是同一頁，一樣沒有腳本。
+
+| 畫面 | 資料 |
+|---|---|
+| 天氣看板 | Open-Meteo 預報與空氣品質 |
+| 城市環境總覽 | 天氣、空品、土壤、日照、河川流量 |
+| 台灣電力 | 台電開放資料，各發電來源的即時占比 |
+| 台灣地震地圖 | USGS 近 30 天台灣周邊地震，標在地圖元件上 |
+| 航班雷達 | OpenSky Network，台北飛航情報區內的航機 |
+| 航空氣象 | 桃園與松山機場的 METAR |
+| 太空與海洋 | 國際太空站位置、太陽風、NOAA 太空天氣分級、浪高 |
+| 地球即時影像 | NOAA DSCOVR 上的 NASA EPIC 相機，從 150 萬公里外拍的地球 |
+| 台灣野生動物圖鑑 | iNaturalist，每天一筆台灣的研究等級觀察，只取 CC0 照片 |
+| 每日認養毛孩 | 農業部收容所開放資料 |
+| 農業與太陽能 | 土壤溫濕度、斜面日照量 |
+| 金融看板 | 匯率、加密貨幣即時價 |
+| 全球市場 | 比特幣 24 小時、黃金、白銀、FUXA 自己的 GitHub 星數 |
+| 全球指標 | 英國電網碳密度、太陽 X 射線閃焰、Coinbase、disease.sh |
+| IT 維運 | GitHub、Cloudflare、OpenAI、Discord、Vercel、npm、Atlassian 的服務狀態 |
+| 每日一言 | Hitokoto |
+| Pulse 總覽 | 以上幾項的綜合頁 |
+| 大樓儲水池 | 模擬的 P&ID，唯一不是開放資料的一頁，留著當 SCADA 的對照 |
+| WebAPI 極簡綁定 | 網址 → tag → 元件，沒有腳本 |
+
+只有綁定做不到的地方才出現腳本：隨機抽一筆、用兩個欄位組出圖片網址、算百分比。19 個畫面裡有 11 個用到。
+
+**資料來源**：Open-Meteo（CC BY 4.0）· USGS 地震危害計畫 · 台電開放資料（政府資料開放授權條款）· OpenSky Network · Where the ISS at · NOAA SWPC · aviationweather.gov · NASA EPIC / NOAA DSCOVR（公眾領域）· iNaturalist（只取 CC0 照片）· Hitokoto · 農業部開放資料 · ExchangeRate-API · CoinGecko · Binance · Coinbase · Gold API · GitHub · npm · UK Carbon Intensity API · disease.sh · 各家公開服務狀態頁。
+
+每個 API 有自己的使用條款和流量限制。這裡的輪詢刻意放慢，多數是兩分鐘一次，好留在限制內。想換成自己的城市，改連線網址裡的經緯度就行。

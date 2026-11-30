@@ -2,15 +2,16 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-Three ready-to-import [FUXA](https://github.com/frangoteam/FUXA) projects that pull live data from public Web APIs and put it on an HMI screen. No hardware, no API key, no account.
+Ready-to-import [FUXA](https://github.com/frangoteam/FUXA) projects that pull live data from public Web APIs and put it on an HMI screen. No hardware, no API key, no account.
 
-They build on each other, so start with the first one.
+The first three build on each other, so start with number one. The fourth is the finished article: nineteen screens on thirty-eight APIs.
 
 | # | File | What you get | Scripts |
 |---|------|--------------|---------|
 | 1 | [`fuxa-webapi-weather.project.json`](fuxa-webapi-weather.project.json) | Live temperature, humidity and wind for your city | None |
 | 2 | [`fuxa-webapi-weather-alarm.project.json`](fuxa-webapi-weather-alarm.project.json) | Example 1 plus data logging, a 24-hour trend chart and an alarm | None |
 | 3 | [`fuxa-webapi-adopt-pet.project.json`](fuxa-webapi-adopt-pet.project.json) | A "pet of the day" adoption card with photo, built from a list-type API | One view without, one view with |
+| 4 | [`fuxa-opendata-dashboards.project.json`](fuxa-opendata-dashboards.project.json) | All of it: 19 screens on 38 open-data APIs | 11 of the 19 screens |
 
 Tested on FUXA 1.3.5.
 
@@ -108,3 +109,38 @@ The same data turned into a finished card. Two scripts do the work.
 
 **Data licence:** the adoption data is published by the Ministry of Agriculture under Taiwan's [Open Government Data License](https://data.gov.tw/license). Details can be out of date; always confirm with the shelter.
 
+---
+
+## 4. The whole thing — `fuxa-opendata-dashboards.project.json`
+
+Nineteen screens, thirty-eight public open-data APIs, one FUXA server. This is the project from the video [Flights, Quakes, Power Grid: 38 Free APIs, One FUXA Server](https://youtu.be/tTDs-Mz1IwI). It is big: give it a couple of minutes after import before judging it, because every connection has to poll once first.
+
+It opens on the weather screen. If you want to read how a binding is made rather than look at dashboards, the screen called **WebAPI 極簡綁定** is the same one as example 3 and still has no scripts in it.
+
+| Screen | Data |
+|---|---|
+| Weather 天氣看板 | Open-Meteo forecast and air quality |
+| City overview 城市環境總覽 | Weather, air quality, soil, irradiance, river discharge |
+| Taiwan power 台灣電力 | Taipower open data, generation mix by source |
+| Earthquake map 台灣地震地圖 | USGS, last 30 days around Taiwan, on a map widget |
+| Flight radar 航班雷達 | OpenSky Network, aircraft in the Taipei FIR |
+| Aviation weather 航空氣象 | METAR for RCTP and RCSS |
+| Space and ocean 太空與海洋 | ISS position, solar wind, NOAA space weather scales, wave height |
+| Earth live 地球即時影像 | NASA EPIC on NOAA's DSCOVR, a full-disc photo of Earth from 1.5 million km |
+| Wildlife 台灣野生動物圖鑑 | iNaturalist, one research-grade Taiwanese observation a day, CC0 photos only |
+| Pet of the day 每日認養毛孩 | Ministry of Agriculture shelter open data |
+| Agriculture and solar 農業與太陽能 | Soil temperature and moisture, tilted-panel irradiance |
+| Finance 金融看板 | Exchange rates, crypto spot |
+| Global market 全球市場 | Bitcoin 24h, gold, silver, FUXA's own GitHub stars |
+| Global indicators 全球指標 | UK carbon intensity, solar X-ray flares, Coinbase, disease.sh |
+| IT status IT 維運 | Status pages for GitHub, Cloudflare, OpenAI, Discord, Vercel, npm, Atlassian |
+| Daily quote 每日一言 | Hitokoto |
+| Pulse 總覽 | A composite of the above |
+| Water tank 大樓儲水池 | A simulated P&ID, the one screen that is not open data, kept as a SCADA reference |
+| WebAPI minimal binding | URL to tag to widget, no scripts |
+
+Scripts appear only where the binding cannot do the job on its own: pick a random record, build an image URL from two fields, work out a percentage. Eleven of the nineteen screens use one.
+
+**Data sources:** Open-Meteo (CC BY 4.0) · USGS Earthquake Hazards Program · Taipower open data (Government Open Data License, Taiwan) · OpenSky Network · Where the ISS at · NOAA SWPC · aviationweather.gov · NASA EPIC / NOAA DSCOVR (public domain) · iNaturalist (CC0 photos only) · Hitokoto · Ministry of Agriculture open data (Taiwan) · ExchangeRate-API · CoinGecko · Binance · Coinbase · Gold API · GitHub · npm · UK Carbon Intensity API · disease.sh · public status pages.
+
+Each API has its own terms and rate limits. The polling here is deliberately slow, mostly two minutes, to stay well inside them. To point a screen at your own city, change the latitude and longitude in the connection URL.
